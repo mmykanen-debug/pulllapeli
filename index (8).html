@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pulla Klikkeri</title>
+  <style>
+    body { font-family: sans-serif; background: #f7f6f2; color: #111; text-align: center; padding: 18px; }
+    h1 { font-size: 28px; margin: 6px; }
+    .small { padding: 6px 8px; border-radius: 6px; border: 1px solid #ddd; background: #fafafa; cursor: pointer; }
+    .tiny { font-size: 12px; color: #555; }
+  </style>
+</head>
+<body>
+  <h1>Pulla Klikkeri</h1>
+  <div style="position:absolute;top:12px;right:12px;text-align:right">
+    <button id="prestigeBtn" class="small">🔁 Aloita alusta</button>
+    <div id="prestigeMsg" class="tiny"></div>
+  </div>
+  <p class="tiny">Tiedostonimi: <b>index.html</b></p>
+
+  <div>
+    <p>Pullia: <span id="count">0</span></p>
+    <p>Tuotanto: <span id="prod">0</span> /s</p>
+    <button id="clickBtn" class="small">Klikkaa pullaa</button>
+  </div>
+
+  <script>
+    let count = 0;
+    let multiplier = 1;
+    let prestigeThreshold = 3000000000;
+
+    const countEl = document.getElementById('count');
+    const prodEl = document.getElementById('prod');
+    const clickBtn = document.getElementById('clickBtn');
+    const prestigeBtn = document.getElementById('prestigeBtn');
+    const prestigeMsg = document.getElementById('prestigeMsg');
+
+    clickBtn.addEventListener('click', () => {
+      count += multiplier;
+      updateUI();
+    });
+
+    prestigeBtn.addEventListener('click', () => {
+      if (count >= prestigeThreshold) {
+        multiplier *= 2;
+        count = 0;
+        prestigeThreshold *= 2;
+        prestigeMsg.textContent = `Uusi kierros aloitettu! Kerroin nyt ${multiplier}x. Seuraava prestige vaatii ${prestigeThreshold.toLocaleString()} pullaa.`;
+        updateUI();
+      } else {
+        prestigeMsg.textContent = `Tarvitset ${prestigeThreshold.toLocaleString()} pullaa aloittaaksesi alusta!`;
+      }
+    });
+
+    function updateUI() {
+      countEl.textContent = Math.floor(count).toLocaleString();
+      prodEl.textContent = (multiplier).toFixed(1);
+    }
+
+    updateUI();
+  </script>
+</body>
+</html>
